@@ -44,6 +44,8 @@ npm run preview
 
 ![The hideout: a stash of salvage with sell buttons, the armoury offering the Rail Carbine for 900 credits, the trader's ammunition and supplies, the raid record, and map selection with the Deploy button](docs/hideout.jpg)
 
+![The results screen after a successful extraction: EXTRACTED, the raid's time, robots scrapped and containers searched, and 1120 credits of secured loot including a Data Core](docs/results.jpg)
+
 ### Weapons
 - **Scrap Pistol**: semi-automatic, never runs out of ammo. Starter weapon.
 - **Breacher Shotgun**: eight-pellet spread, devastating up close. Uses shells.

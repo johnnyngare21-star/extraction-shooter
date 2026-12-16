@@ -52,6 +52,8 @@ npm run preview
 - **The Outskirts**: rail yards, warehouses and scavenger camps. Lighter patrols.
 - **Downtown**: towers, apartment blocks and plazas. Wardens on the boulevards and richer loot.
 
+![Downtown: the scavenger's carbine tracer strikes a Sentinel at the foot of a gutted tower, while a Scuttler crosses the forecourt and a Warden swings its cannon round from the street](docs/downtown.jpg)
+
 ## Project layout
 
 ```

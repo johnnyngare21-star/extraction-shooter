@@ -76,7 +76,7 @@ export function createPlayer(ctx, x, z) {
   };
 
   player.damage = (amount) => {
-    if (!player.alive) return 0;
+    if (!player.alive || player.invulnerable) return 0;
     let dmg = amount;
     if (player.armour > 0) {
       const absorbed = Math.min(player.armour, dmg * 0.6);

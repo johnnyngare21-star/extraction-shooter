@@ -12,12 +12,8 @@ export function createLightPool(scene, size = 10) {
     scene.add(l);
     lights.push(l);
   }
-  // The closest lamp casts shadows for long, moody shapes under the light
-  lights[0].castShadow = true;
-  lights[0].shadow.mapSize.set(512, 512);
-  lights[0].shadow.bias = -0.002;
-  lights[0].shadow.camera.near = 0.5;
-  lights[0].shadow.camera.far = 22;
+  // No point-light shadows: each would re-render the scene six times, far too
+  // costly on integrated GPUs. The moon provides the shadowing.
 
   let sources = [];
   const sorted = [];

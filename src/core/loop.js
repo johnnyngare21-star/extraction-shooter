@@ -19,12 +19,13 @@ export function createLoop({ update, render }) {
     if (dt > MAX_FRAME) dt = MAX_FRAME;
     acc += dt;
     let steps = 0;
-    while (acc >= STEP && steps < 8) {
+    // Cap catch-up steps so a slow frame can't snowball into slower frames
+    while (acc >= STEP && steps < 4) {
       update(STEP);
       acc -= STEP;
       steps++;
     }
-    if (steps === 8) acc = 0;
+    if (steps === 4) acc = 0;
     render(acc / STEP, dt);
   }
 

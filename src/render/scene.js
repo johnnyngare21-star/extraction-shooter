@@ -7,14 +7,45 @@ const CAM_OFFSET = new THREE.Vector3(0, 22, 13);
 
 export function createRenderer(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.5;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   return renderer;
+}
+
+// Dynamic resolution: nudge the pixel ratio down when frames run long and back
+// up when there's headroom. Ignores huge gaps (tab hidden, window throttled).
+export function createResolutionScaler(renderer) {
+  const max = Math.min(window.devicePixelRatio, 1.25);
+  const min = 0.6;
+  let ratio = max;
+  let acc = 0, n = 0;
+  return {
+    sample(dt) {
+      if (dt > 0.1) return; // throttled or hitched: not representative
+      acc += dt;
+      n++;
+      if (n < 45) return;
+      const avg = acc / n;
+      acc = 0;
+      n = 0;
+      let next = ratio;
+      if (avg > 1 / 45) next = Math.max(min, ratio - 0.1);
+      else if (avg < 1 / 58) next = Math.min(max, ratio + 0.05);
+      if (Math.abs(next - ratio) > 0.001) {
+        ratio = next;
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+      }
+    },
+    get ratio() {
+      return ratio;
+    },
+  };
 }
 
 export function createStage(renderer) {
@@ -42,8 +73,8 @@ export function createStage(renderer) {
     const moon = new THREE.DirectionalLight(opts.moon ?? 0x8a96b0, opts.moonIntensity ?? 1.4);
     moon.position.set(-30, 50, -20);
     moon.castShadow = true;
-    moon.shadow.mapSize.set(2048, 2048);
-    const s = 34;
+    moon.shadow.mapSize.set(1024, 1024);
+    const s = 26;
     Object.assign(moon.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 120 });
     moon.shadow.bias = -0.0008;
     moon.shadow.normalBias = 0.03;

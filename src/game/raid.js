@@ -10,6 +10,7 @@ import { createNavigation } from './navigation.js';
 import { createEnemyManager } from './enemies.js';
 import { createLoot, createBackpack } from './loot.js';
 import { createHud } from '../ui/hud.js';
+import { createExtraction } from './extraction.js';
 
 // One raid: owns the physics world, the generated map and every live entity.
 // Created fresh for each deployment and disposed afterwards.
@@ -17,12 +18,12 @@ import { createHud } from '../ui/hud.js';
 const MEDKIT_TIME = 1.4;
 const MEDKIT_HEAL = 55;
 
-export function createRaid({ stage, input, mapDef, loadout, hudRoot }) {
+export function createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd }) {
   const physics = createPhysics();
   const events = createEvents();
   stage.setAtmosphere(mapDef.atmosphere);
   const map = generateMap(mapDef, physics, stage.scene);
-  const lights = createLightPool(stage.scene, 10);
+  const lights = createLightPool(stage.scene, 8);
   lights.setSources(map.lightSources);
   const fx = createFx(stage.scene);
 
@@ -50,12 +51,50 @@ export function createRaid({ stage, input, mapDef, loadout, hudRoot }) {
   events.on('toast', (t) => hud.toast(t));
 
   const stats = { kills: 0, searched: 0, shots: 0 };
-  events.on('enemyKilled', () => stats.kills++);
+  events.on('enemyKilled', (_e, selfDestructed) => {
+    if (!selfDestructed) stats.kills++;
+  });
   events.on('searched', () => stats.searched++);
   events.on('shot', () => stats.shots++);
 
+  const extraction = createExtraction(ctx, spawn);
+  ctx.extraction = extraction;
+
   let medkitT = 0;
   let showInventory = false;
+  let ended = false;
+  let endT = null; // delay after death so the player sees it happen
+
+  function finish(extracted, reason) {
+    if (ended) return;
+    ended = true;
+    onEnd?.({
+      extracted,
+      reason,
+      items: [...ctx.backpack.items],
+      value: ctx.backpack.value(),
+      ammo: { ...player.ammo },
+      armour: player.armour,
+      kills: stats.kills,
+      searched: stats.searched,
+      time: ctx.time,
+    });
+  }
+
+  events.on('extracted', () => {
+    hud.toast('Extraction complete');
+    player.invulnerable = true;
+    endT = 1.2;
+    raid.pendingResult = [true, 'extracted'];
+  });
+  events.on('playerDied', () => {
+    endT = 2.5;
+    raid.pendingResult = [false, 'killed'];
+  });
+  setTimeout(() => {
+    const d = Math.round(Math.hypot(extraction.active.x - spawn.x, extraction.active.z - spawn.z));
+    hud.toast(`Exfil flare at ${extraction.active.name}, ${d} m`);
+  }, 600);
 
   // Step once so the query pipeline knows about every static collider
   physics.step();
@@ -72,8 +111,20 @@ export function createRaid({ stage, input, mapDef, loadout, hudRoot }) {
     get raidTime() {
       return raid.timeLimit - ctx.time;
     },
+    pendingResult: null,
+    abandon() {
+      finish(false, 'abandon');
+    },
     update(dt) {
+      if (ended) return;
       ctx.time += dt;
+      if (endT !== null) {
+        endT -= dt;
+        if (endT <= 0) return finish(...raid.pendingResult);
+      } else if (raid.raidTime <= 0) {
+        player.alive = false;
+        return finish(false, 'time');
+      }
       input.updateAim(stage.camera);
       showInventory = input.isDown('Tab');
       if (input.consume('F3')) hud.toggleFps();
@@ -97,6 +148,7 @@ export function createRaid({ stage, input, mapDef, loadout, hudRoot }) {
       player.update(dt, input);
       arsenal.update(dt, input);
       loot.update(dt, input);
+      if (endT === null) extraction.update(dt);
       enemies.update(dt);
       physics.step();
       player.sync();
@@ -119,6 +171,7 @@ export function createRaid({ stage, input, mapDef, loadout, hudRoot }) {
     dispose() {
       events.clear();
       hud.destroy();
+      extraction.dispose();
       loot.dispose();
       arsenal.dispose();
       enemies.dispose();

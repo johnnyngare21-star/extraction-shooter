@@ -132,6 +132,30 @@ export function generateMap(def, physics, scene) {
     }
   }
 
+  // Perimeter roads lose every lamp that would stand on the outer side (past the
+  // map edge), leaving them half as bright as the inner streets. Fill those gaps
+  // on the inner side, at twice the normal density, with mostly working lamps.
+  // A separate RNG keeps the rest of the map's layout unchanged.
+  const edgeRng = createRng(def.seed + 7919);
+  const edgeStep = def.lampSpacing / 2;
+  for (const i of [0, N]) {
+    const inner = i === 0 ? 1 : -1;
+    const off = roadCentre(i) + inner * (R / 2 + 0.4);
+    const rotV = inner > 0 ? -Math.PI / 2 : Math.PI / 2;
+    const rotH = inner > 0 ? Math.PI : 0;
+    for (let j = 0; j < N; j++) {
+      const z0 = cellStart(j);
+      for (let p = 3; p < B - 1; p += edgeStep) {
+        // Skip the spots the main loop already lit
+        const onGrid = Math.abs((p - 3) % def.lampSpacing) < 0.01;
+        const side = (Math.floor(p / def.lampSpacing) + i + j) % 2 ? 1 : -1;
+        if (onGrid && side === inner) continue;
+        P.lampPost(w, off, z0 + p, rotV, edgeRng.chance(0.85) ? 'on' : 'flicker');
+        P.lampPost(w, z0 + p, off, rotH, edgeRng.chance(0.85) ? 'on' : 'flicker');
+      }
+    }
+  }
+
   // ---------- Street clutter ----------
   for (let i = 0; i <= N; i++) {
     const rc = roadCentre(i);

@@ -13,7 +13,7 @@ async function boot() {
   const stage = createStage(renderer);
   const input = createInput(canvas);
 
-  const raid = createRaid({ stage, input, mapDef: outskirts });
+  const raid = createRaid({ stage, input, mapDef: outskirts, loadout: { weapons: ['pistol', 'shotgun', 'carbine'], ammo: { shells: 24, cells: 90 } } });
   window.__raid = raid; // debug handle
 
   const loop = createLoop({

@@ -97,8 +97,9 @@ export function createHud(root) {
         promptFill.style.width = `${loot.progress * 100}%`;
       } else prompt.style.display = 'none';
 
-      // Extraction marker: clamp to screen edge when off-screen
-      if (extraction?.active) {
+      // Extraction marker: clamp to screen edge when off-screen.
+      // Once extracted, both marker and countdown banner go: the results screen takes over.
+      if (extraction?.active && !extraction.done) {
         const ex = extraction.active;
         v.set(ex.x, 1, ex.z).project(camera);
         let sx = (v.x * 0.5 + 0.5) * window.innerWidth;

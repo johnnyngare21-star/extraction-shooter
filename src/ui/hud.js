@@ -104,10 +104,11 @@ export function createHud(root) {
         let sx = (v.x * 0.5 + 0.5) * window.innerWidth;
         let sy = (-v.y * 0.5 + 0.5) * window.innerHeight;
         const behind = v.z > 1;
-        const m = 40;
-        const off = behind || sx < m || sx > window.innerWidth - m || sy < m || sy > window.innerHeight - m;
-        sx = Math.min(window.innerWidth - m, Math.max(m, sx));
-        sy = Math.min(window.innerHeight - m, Math.max(m, sy));
+        // Keep the marker inside a safe area clear of the corner panels
+        const mx = Math.min(240, window.innerWidth * 0.22), mt = 110, mb = Math.min(200, window.innerHeight * 0.26);
+        const off = behind || sx < mx || sx > window.innerWidth - mx || sy < mt || sy > window.innerHeight - mb;
+        sx = Math.min(window.innerWidth - mx, Math.max(mx, sx));
+        sy = Math.min(window.innerHeight - mb, Math.max(mt, sy));
         marker.style.display = 'block';
         marker.style.left = `${sx}px`;
         marker.style.top = `${sy}px`;

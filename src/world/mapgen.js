@@ -104,10 +104,10 @@ export function generateMap(def, physics, scene) {
     }
   }
   // Puddles: glossy dark patches that catch the sodium light
-  const puddleMat = new THREE.MeshStandardMaterial({ color: 0x1a1714, roughness: 0.12, metalness: 0.0 });
-  for (let k = 0; k < N * N * 3; k++) {
+  const puddleMat = new THREE.MeshStandardMaterial({ color: 0x3a342c, roughness: 0.08, metalness: 0.0, transparent: true, opacity: 0.55, depthWrite: false });
+  for (let k = 0; k < N * N * 2; k++) {
     const i = rng.int(0, N), along = rng.range(-half, half);
-    const r = rng.range(0.8, 2.2);
+    const r = rng.range(0.5, 1.4);
     if (rng.chance(0.5)) batch.cyl(puddleMat, r, 0.01, roadCentre(i) + rng.range(-2, 2), 0.02, along, 14);
     else batch.cyl(puddleMat, r, 0.01, along, 0.02, roadCentre(i) + rng.range(-2, 2), 14);
   }
@@ -335,7 +335,7 @@ const BLOCKS = {
   T({ w, rng, x0, z0, cx, cz, B, addBuilding, doorsFor }) {
     const s = B - rng.range(8, 10);
     addBuilding({
-      style: 'tower', x: cx, z: cz, w: s, d: s, floors: rng.int(7, 11), lootTier: 3,
+      style: 'tower', x: cx, z: cz, w: s, d: s, floors: rng.int(5, 8), lootTier: 3,
       doors: doorsFor(rng.shuffle(['n', 's', 'e', 'w']).slice(0, 2)), lootCount: 3,
     });
     P.jerseyBarrier(w, x0 + 2, z0 + 2, 0.8);

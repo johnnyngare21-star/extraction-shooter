@@ -10,10 +10,11 @@ import { updateCutaway } from './world/buildings.js';
 import { loadSave, resetSave, stash } from './game/stash.js';
 import { showTitle, showHideout, showPause, showResult, showLoading, clearMenus } from './ui/menus.js';
 import outskirts from './world/maps/outskirts.js';
+import downtown from './world/maps/downtown.js';
 
 // Game state machine: title -> hideout -> raid (-> pause) -> result -> hideout.
 
-const MAPS = [outskirts];
+const MAPS = [outskirts, downtown];
 const canvas = document.getElementById('game');
 const hudRoot = document.getElementById('hud');
 
@@ -88,7 +89,10 @@ async function boot() {
         selectedMap,
         refresh,
         onSelectMap: (id) => {
+          if (id === selectedMap) return;
           selectedMap = id;
+          stopBackdrop();
+          startBackdrop();
           refresh();
         },
         onDeploy: deploy,
@@ -166,7 +170,24 @@ async function boot() {
     },
   });
   loop.start();
-  toTitle();
+
+  // Dev shortcut: ?dev=<mapId> drops straight into a raid with full kit and
+  // leaves the save untouched.
+  const dev = new URLSearchParams(location.search).get('dev');
+  if (dev !== null) {
+    const mapDef = MAPS.find((m) => m.id === dev) ?? MAPS[0];
+    raid = createRaid({
+      stage, input, mapDef, hudRoot,
+      loadout: { weapons: ['pistol', 'shotgun', 'carbine'], ammo: { shells: 48, cells: 180 }, items: ['medkit', 'medkit'], armour: 50 },
+      onEnd: (result) => {
+        state = 'result';
+        showResult({ result, onContinue: () => location.reload() });
+      },
+    });
+    window.__raid = raid;
+    state = 'raid';
+    clearMenus();
+  } else toTitle();
 }
 
 boot();

@@ -12,6 +12,10 @@ export function createPlayer(ctx, x, z) {
   const { physics, stage } = ctx;
   const model = buildPlayer();
   stage.scene.add(model.root);
+  // Shoulder lamp: a small warm pool so the player always reads against the dark
+  const lamp = new THREE.PointLight(0xffb060, 9, 8, 1.4);
+  lamp.position.set(0, 2.4, 0.4);
+  model.root.add(lamp);
 
   const player = {
     kind: 'player',

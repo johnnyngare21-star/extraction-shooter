@@ -304,7 +304,15 @@ export function updateCutaway(buildings, px, pz, dt) {
     // them, and tall enough to hide the player, gets cut.
     const reach = Math.min(16, 4 + b.height * 0.55);
     const blocks = px > bb.minX - 1.2 && px < bb.maxX + 1.2 && bb.minZ > pz && bb.minZ < pz + reach;
-    b.cutTarget = inside || blocks ? 1 : 0;
+    // Tall buildings right beside the camera fill the screen edge: cut those too
+    let nearTall = false;
+    if (b.height > 9) {
+      const cz = pz + 7;
+      const dx = Math.max(bb.minX - px, 0, px - bb.maxX);
+      const dz = Math.max(bb.minZ - cz, 0, cz - bb.maxZ);
+      nearTall = Math.hypot(dx, dz) < 7 + Math.min(10, b.height * 0.25);
+    }
+    b.cutTarget = inside || blocks || nearTall ? 1 : 0;
     b.cut += (b.cutTarget - b.cut) * Math.min(1, dt * 8);
     const sy = 1 - b.cut * 0.72;
     b.lower.scale.y = sy;

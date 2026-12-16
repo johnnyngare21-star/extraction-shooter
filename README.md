@@ -1,3 +1,71 @@
-# Extraction Shooter
+# Dead Grid
 
-An extraction shooter game project.
+A top-down 3D extraction shooter set in a dark, post-apocalyptic sci-fi city. Drop in, loot gutted buildings, fight maintenance robots that never stopped patrolling, and reach the exfil flare before the grid seals.
+
+Built with **three.js**, **Rapier** (WASM physics) and **Vite**. Everything is generated in code: every model, texture, map and sound. There are no external assets.
+
+## Running
+
+```powershell
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. For a production build:
+
+```powershell
+npm run build
+npm run preview
+```
+
+## How to play
+
+| Key | Action |
+|---|---|
+| W A S D | Move |
+| Shift | Sprint (uses stamina) |
+| Mouse / Left click | Aim / fire |
+| R | Reload |
+| 1 2 3 / mouse wheel | Switch weapon |
+| E | Pick up; hold to search containers |
+| Q | Use a medkit |
+| Tab | Show backpack |
+| Esc | Pause |
+| M | Mute |
+| F3 | Frame counter |
+
+**The loop:** in the hideout, sell salvage, buy weapons and supplies, then deploy. Each raid has one active exfil point, marked on screen. Stand in the zone for 8 seconds to extract; the flare draws nearby robots. If you extract, everything you carried goes into your stash. If you die, abandon the raid or run out of time, you lose your carried kit. Progress is saved in the browser's localStorage.
+
+### Weapons
+- **Scrap Pistol**: semi-automatic, never runs out of ammo. Starter weapon.
+- **Breacher Shotgun**: eight-pellet spread, devastating up close. Uses shells.
+- **Rail Carbine**: accurate automatic fire, with spread that builds up during sustained bursts. Uses power cells.
+
+### Robots
+- **Scuttler**: a fast spider drone that rushes you and detonates. Shoot it before it arms.
+- **Sentinel**: a bipedal rifle unit that keeps its distance, strafes and fires bursts.
+- **Warden**: a slow, heavily armoured tracked unit with a telegraphed cannon shot. The armour is weak at the rear reactor core.
+
+### Maps
+- **The Outskirts**: rail yards, warehouses and scavenger camps. Lighter patrols.
+- **Downtown**: towers, apartment blocks and plazas. Wardens on the boulevards and richer loot.
+
+## Project layout
+
+```
+src/
+  main.js            state machine: title → hideout → raid → result
+  core/              loop (fixed 60 Hz step), physics wrapper, input, events, seeded RNG
+  render/            renderer and camera, procedural materials, geometry batching,
+                     lamp light pool, particle FX, models (player, robots, weapons, containers)
+  world/             map generator, building kit with cutaway, props, map definitions
+  game/              raid, player, weapons, enemies + AI, A* navigation, loot, items,
+                     extraction, stash/save
+  audio/             Web Audio synthesis: ambience and all sound effects
+  ui/                HUD and menus
+```
+
+## Notes
+
+- Lighting is a fixed pool of point lights reassigned to the lamps nearest the player each frame, so the shader light count never changes. Static geometry is merged per material and split into spatial chunks for frustum culling. Resolution scales dynamically to hold the frame rate on integrated GPUs.
+- Development shortcut: `?dev=outskirts` or `?dev=downtown` drops straight into a raid with full kit and doesn't touch the save.

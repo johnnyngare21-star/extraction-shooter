@@ -23,7 +23,7 @@ export function createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd, audi
   const events = createEvents();
   stage.setAtmosphere(mapDef.atmosphere);
   const map = generateMap(mapDef, physics, stage.scene);
-  const lights = createLightPool(stage.scene, 8);
+  const lights = createLightPool(stage.scene, 6);
   lights.setSources(map.lightSources);
   const fx = createFx(stage.scene);
 

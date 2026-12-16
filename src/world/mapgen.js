@@ -21,7 +21,7 @@ export function generateMap(def, physics, scene) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const batch = new Batch();
+  const batch = new Batch(28);
   const obstacles = [];
   const lightSources = [];
   const buildings = [];

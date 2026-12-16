@@ -25,12 +25,12 @@ async function boot() {
   const renderer = createRenderer(canvas);
   const stage = createStage(renderer);
   const input = createInput(canvas);
-  window.__renderer = renderer; // debug handle
+  if (import.meta.env.DEV) window.__renderer = renderer; // debug handle
   const scaler = createResolutionScaler(renderer);
 
   // Browsers only allow audio after a user gesture
   const audio = createAudio();
-  window.__audio = audio; // debug handle
+  if (import.meta.env.DEV) window.__audio = audio; // debug handle
   const unlockAudio = () => audio.unlock();
   window.addEventListener('pointerdown', unlockAudio);
   window.addEventListener('keydown', unlockAudio);
@@ -54,7 +54,7 @@ async function boot() {
     const physics = createPhysics();
     stage.setAtmosphere(def.atmosphere);
     const map = generateMap(def, physics, stage.scene);
-    const lights = createLightPool(stage.scene, 8);
+    const lights = createLightPool(stage.scene, 6);
     lights.setSources(map.lightSources);
     const focus = { x: 0, y: 0, z: 0 };
     let t = 0;
@@ -125,7 +125,7 @@ async function boot() {
       const loadout = stash.loadout(save);
       raid = createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd: endRaid, audio });
       audio.setAmbience(0.6);
-      window.__raid = raid;
+      if (import.meta.env.DEV) window.__raid = raid;
       state = 'raid';
       clearMenus();
     }, 30);
@@ -203,7 +203,7 @@ async function boot() {
         showResult({ result, onContinue: () => location.reload() });
       },
     });
-    window.__raid = raid;
+    if (import.meta.env.DEV) window.__raid = raid;
     state = 'raid';
     clearMenus();
   } else toTitle();

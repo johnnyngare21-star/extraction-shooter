@@ -128,7 +128,8 @@ export function createFx(scene) {
 
   // Flash lights (muzzle, explosions)
   const flashes = [];
-  for (let i = 0; i < 3; i++) {
+  // A single shared flash light: every light costs shading on every pixel
+  for (let i = 0; i < 1; i++) {
     const l = new THREE.PointLight(0xffa850, 0, 10, 1.8);
     scene.add(l);
     flashes.push({ light: l, life: 0, max: 0.05, peak: 0 });

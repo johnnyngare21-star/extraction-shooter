@@ -15,15 +15,23 @@ function cylGeo(seg) {
 }
 
 export class Batch {
-  constructor() {
+  // chunk: if set, geometry is also split into square XZ tiles of this size so
+  // each merged mesh covers a small area and can be frustum-culled.
+  constructor(chunk = 0) {
     this.lists = new Map();
+    this.chunk = chunk;
   }
 
   addGeo(geo, mat, matrix) {
     const g = geo.clone();
     g.applyMatrix4(matrix);
-    if (!this.lists.has(mat)) this.lists.set(mat, []);
-    this.lists.get(mat).push(g);
+    let key = mat.uuid;
+    if (this.chunk) {
+      const e = matrix.elements;
+      key += `:${Math.floor(e[12] / this.chunk)}:${Math.floor(e[14] / this.chunk)}`;
+    }
+    if (!this.lists.has(key)) this.lists.set(key, { mat, geos: [] });
+    this.lists.get(key).geos.push(g);
   }
 
   // Axis-aligned (optionally Y-rotated) box; x,y,z is the centre.
@@ -62,10 +70,11 @@ export class Batch {
 
   build(parent, { castShadow = true, receiveShadow = true } = {}) {
     const meshes = [];
-    for (const [mat, geos] of this.lists) {
+    for (const { mat, geos } of this.lists.values()) {
       if (!geos.length) continue;
       const merged = mergeGeometries(geos, false);
       for (const g of geos) g.dispose();
+      merged.computeBoundingSphere();
       const mesh = new THREE.Mesh(merged, mat);
       mesh.castShadow = castShadow;
       mesh.receiveShadow = receiveShadow;

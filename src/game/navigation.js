@@ -175,13 +175,14 @@ export function createNavigation(map) {
     cells.reverse();
     const pts = cells.map((c) => ({ x: toWorld(c % size), z: toWorld((c / size) | 0) }));
     if (best === ti) pts.push({ x: bx, z: bz });
-    // String-pull
+    // String-pull: greedily extend each straight segment as far as it stays clear.
+    // Forward scanning keeps this linear in path length.
     const out = [];
     let anchor = { x: ax, z: az };
     let i = 0;
     while (i < pts.length) {
-      let j = pts.length - 1;
-      while (j > i && !clearLine(g, anchor.x, anchor.z, pts[j].x, pts[j].z)) j--;
+      let j = i;
+      while (j + 1 < pts.length && clearLine(g, anchor.x, anchor.z, pts[j + 1].x, pts[j + 1].z)) j++;
       out.push(pts[j]);
       anchor = pts[j];
       i = j + 1;

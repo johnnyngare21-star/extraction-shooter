@@ -68,7 +68,9 @@ export function createPhysics() {
     controller.computeColliderMovement(ch.collider, { x: dx, y: 0, z: dz }, undefined, moveMask);
     const m = controller.computedMovement();
     const t = ch.body.translation();
-    ch.body.setNextKinematicTranslation({ x: t.x + m.x, y: t.y, z: t.z + m.z });
+    // Nothing in this game is dynamic, so positions are set directly and step()
+    // only refreshes collider poses and the query structures (no solver run).
+    ch.body.setTranslation({ x: t.x + m.x, y: t.y, z: t.z + m.z }, false);
     return m;
   }
 
@@ -108,7 +110,8 @@ export function createPhysics() {
   }
 
   function step() {
-    world.step();
+    world.propagateModifiedBodyPositionsToColliders();
+    world.updateSceneQueries();
   }
 
   function dispose() {

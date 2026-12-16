@@ -247,7 +247,9 @@ export function createEnemyManager(ctx, nav) {
       e.path = nav.findPath(e.pos.x, e.pos.z, tx, tz, e.def.radius) || [{ x: tx, z: tz }];
       e.pathIdx = 0;
       e.goal = { x: tx, z: tz };
-      e.repathT = 0.6 + Math.random() * 0.4;
+      // Chasing needs fresh paths; routine movement toward a fixed point doesn't
+      const hot = e.state === 'chase' || e.state === 'attack';
+      e.repathT = hot ? 0.6 + Math.random() * 0.4 : 4 + Math.random() * 2;
     }
     let wp = e.path[e.pathIdx];
     while (wp && Math.hypot(wp.x - e.pos.x, wp.z - e.pos.z) < 0.6) {
@@ -515,9 +517,16 @@ export function createEnemyManager(ctx, nav) {
     spawn,
     spawnAll,
     update(dt) {
+      const pp = ctx.player.pos;
       for (const e of enemies) {
         if (!e.alive) continue;
         e.prev.copy(e.pos);
+        // Robots far from the player on routine duty don't need to think
+        const far = Math.abs(e.pos.x - pp.x) + Math.abs(e.pos.z - pp.z) > 90;
+        if (far && (e.state === 'idle' || e.state === 'patrol' || e.state === 'guard')) {
+          e.speed = 0;
+          continue;
+        }
         e.perceiveT -= dt;
         if (e.perceiveT <= 0) {
           e.perceiveT = 0.2;

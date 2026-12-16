@@ -6,6 +6,8 @@ import { createLightPool } from '../render/lights.js';
 import { createPlayer } from './player.js';
 import { createFx } from '../render/fx.js';
 import { createArsenal } from './weapons.js';
+import { createNavigation } from './navigation.js';
+import { createEnemyManager } from './enemies.js';
 
 // One raid: owns the physics world, the generated map and every live entity.
 // Created fresh for each deployment and disposed afterwards.
@@ -28,6 +30,12 @@ export function createRaid({ stage, input, mapDef, loadout = { weapons: ['pistol
   const arsenal = createArsenal(ctx, player, loadout.weapons);
   ctx.arsenal = arsenal;
 
+  const nav = createNavigation(map);
+  const enemies = createEnemyManager(ctx, nav);
+  enemies.spawnAll(spawn, mapDef.enemies);
+  ctx.enemies = enemies;
+  ctx.nav = nav;
+
   // Step once so the query pipeline knows about every static collider
   physics.step();
   stage.follow(player.pos, null, 0, true);
@@ -42,11 +50,14 @@ export function createRaid({ stage, input, mapDef, loadout = { weapons: ['pistol
       input.updateAim(stage.camera);
       player.update(dt, input);
       arsenal.update(dt, input);
+      enemies.update(dt);
       physics.step();
       player.sync();
+      enemies.sync();
     },
     render(alpha, dt) {
       player.render(alpha, ctx.time);
+      enemies.render(alpha, dt);
       const p = player.model.root.position;
       updateCutaway(map.buildings, p.x, p.z, dt);
       stage.follow(p, input.aim, dt);
@@ -56,6 +67,7 @@ export function createRaid({ stage, input, mapDef, loadout = { weapons: ['pistol
     dispose() {
       events.clear();
       arsenal.dispose();
+      enemies.dispose();
       fx.dispose();
       player.dispose();
       lights.dispose();

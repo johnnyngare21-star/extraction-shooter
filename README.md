@@ -46,6 +46,8 @@ npm run preview
 
 ![The results screen after a successful extraction: EXTRACTED, the raid's time, robots scrapped and containers searched, and 1120 credits of secured loot including a Data Core](docs/results.jpg)
 
+![The results screen after dying: KILLED IN ACTION in red, the raid's stats, and 640 credits of carried kit lost, including medkits, Sensor Optics and a Fusion Cell](docs/death.jpg)
+
 ### Weapons
 - **Scrap Pistol**: semi-automatic, never runs out of ammo. Starter weapon.
 - **Breacher Shotgun**: eight-pellet spread, devastating up close. Uses shells.

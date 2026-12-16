@@ -38,7 +38,9 @@ npm run preview
 | M | Mute |
 | F3 | Frame counter |
 
-**The loop:** in the hideout, sell salvage, buy weapons and supplies, then deploy. Each raid has one active exfil point, marked on screen. Stand in the zone for 8 seconds to extract; the flare draws nearby robots. If you extract, everything you carried goes into your stash. If you die, abandon the raid or run out of time, you lose your carried kit. Progress is saved in the browser's localStorage.
+![The title screen: DEAD GRID in amber over a dim, sodium-lit street, with Enter the hideout and Wipe progress buttons and a legend of the controls](docs/title.jpg)
+
+**The loop:** from the title screen, enter the hideout. There, sell salvage, buy weapons and supplies, then deploy. Each raid has one active exfil point, marked on screen. Stand in the zone for 8 seconds to extract; the flare draws nearby robots. If you extract, everything you carried goes into your stash. If you die, abandon the raid or run out of time, you lose your carried kit. Progress is saved in the browser's localStorage.
 
 ### Weapons
 - **Scrap Pistol**: semi-automatic, never runs out of ammo. Starter weapon.

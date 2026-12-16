@@ -3,16 +3,21 @@ import { createEvents } from '../core/events.js';
 import { generateMap } from '../world/mapgen.js';
 import { updateCutaway } from '../world/buildings.js';
 import { createLightPool } from '../render/lights.js';
-import { createPlayer } from './player.js';
 import { createFx } from '../render/fx.js';
+import { createPlayer } from './player.js';
 import { createArsenal } from './weapons.js';
 import { createNavigation } from './navigation.js';
 import { createEnemyManager } from './enemies.js';
+import { createLoot, createBackpack } from './loot.js';
+import { createHud } from '../ui/hud.js';
 
 // One raid: owns the physics world, the generated map and every live entity.
 // Created fresh for each deployment and disposed afterwards.
 
-export function createRaid({ stage, input, mapDef, loadout = { weapons: ['pistol'], ammo: {} } }) {
+const MEDKIT_TIME = 1.4;
+const MEDKIT_HEAL = 55;
+
+export function createRaid({ stage, input, mapDef, loadout, hudRoot }) {
   const physics = createPhysics();
   const events = createEvents();
   stage.setAtmosphere(mapDef.atmosphere);
@@ -26,30 +31,72 @@ export function createRaid({ stage, input, mapDef, loadout = { weapons: ['pistol
   const spawn = map.playerSpawns[map.rng.int(0, map.playerSpawns.length - 1)];
   const player = createPlayer(ctx, spawn.x, spawn.z);
   player.ammo = { shells: 0, cells: 0, ...loadout.ammo };
+  player.armour = loadout.armour ?? 0;
   ctx.player = player;
+  ctx.backpack = createBackpack(loadout.items ?? []);
   const arsenal = createArsenal(ctx, player, loadout.weapons);
   ctx.arsenal = arsenal;
 
+  // Loot first: its containers become navigation obstacles
+  const loot = createLoot(ctx);
+  ctx.loot = loot;
   const nav = createNavigation(map);
   const enemies = createEnemyManager(ctx, nav);
   enemies.spawnAll(spawn, mapDef.enemies);
   ctx.enemies = enemies;
   ctx.nav = nav;
 
+  const hud = createHud(hudRoot);
+  events.on('toast', (t) => hud.toast(t));
+
+  const stats = { kills: 0, searched: 0, shots: 0 };
+  events.on('enemyKilled', () => stats.kills++);
+  events.on('searched', () => stats.searched++);
+  events.on('shot', () => stats.shots++);
+
+  let medkitT = 0;
+  let showInventory = false;
+
   // Step once so the query pipeline knows about every static collider
   physics.step();
   stage.follow(player.pos, null, 0, true);
+  input.clearPresses();
 
   const raid = {
     ctx,
     events,
     map,
     player,
+    stats,
+    timeLimit: mapDef.timeLimit ?? 900,
+    get raidTime() {
+      return raid.timeLimit - ctx.time;
+    },
     update(dt) {
       ctx.time += dt;
       input.updateAim(stage.camera);
+      showInventory = input.isDown('Tab');
+      if (input.consume('F3')) hud.toggleFps();
+
+      // Medkit: short channel, can't shoot while patching up
+      if (medkitT > 0) {
+        medkitT -= dt;
+        if (medkitT <= 0) {
+          player.heal(MEDKIT_HEAL);
+          events.emit('healed');
+        }
+      } else if (input.consume('KeyQ') && player.alive) {
+        if (player.hp >= player.maxHp) hud.toast('Already in good shape');
+        else if (ctx.backpack.take('medkit')) {
+          medkitT = MEDKIT_TIME;
+          events.emit('medkit');
+        } else hud.toast('No medkits');
+      }
+      ctx.blockFire = medkitT > 0;
+
       player.update(dt, input);
       arsenal.update(dt, input);
+      loot.update(dt, input);
       enemies.update(dt);
       physics.step();
       player.sync();
@@ -60,12 +107,19 @@ export function createRaid({ stage, input, mapDef, loadout = { weapons: ['pistol
       enemies.render(alpha, dt);
       const p = player.model.root.position;
       updateCutaway(map.buildings, p.x, p.z, dt);
-      stage.follow(p, input.aim, dt);
+      stage.follow(p, player.alive ? input.aim : null, dt);
       lights.update(p.x, p.z, dt);
       fx.update(dt);
+      hud.update(
+        { player, arsenal, backpack: ctx.backpack, loot, extraction: ctx.extraction, raidTime: raid.raidTime, medkitT, showInventory },
+        dt,
+        stage.camera,
+      );
     },
     dispose() {
       events.clear();
+      hud.destroy();
+      loot.dispose();
       arsenal.dispose();
       enemies.dispose();
       fx.dispose();

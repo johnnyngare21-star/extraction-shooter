@@ -130,6 +130,18 @@ html, body {
   transition: opacity 0.1s;
 }
 
+@media (max-width: 1100px) {
+  .hud-bl, .hud-br, .hud-tl, .hud-tr, .hud-tc { padding: 8px 10px; }
+  .hud-bl { min-width: 170px; left: 10px; bottom: 10px; }
+  .hud-br { min-width: 150px; right: 10px; bottom: 10px; }
+  .hud-tl { left: 10px; top: 10px; font-size: 12px; }
+  .hud-tc { min-width: 120px; top: 10px; left: auto; right: 10px; transform: none; text-align: right; }
+  .big { font-size: 22px; }
+  .toast-wrap { top: 70px; left: 10px; }
+  .panel { min-width: 0; padding: 18px 20px; }
+  h1 { font-size: 34px; letter-spacing: 6px; }
+}
+
 .fps { position: absolute; right: 18px; top: 90px; font-size: 11px; color: var(--muted); }
 
 /* ---------- Menus ---------- */

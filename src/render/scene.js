@@ -11,7 +11,7 @@ export function createRenderer(canvas) {
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.5;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   return renderer;
@@ -34,12 +34,12 @@ export function createStage(renderer) {
     // Clear lights from previous map
     for (const l of scene.children.filter((c) => c.userData.globalLight)) scene.remove(l);
 
-    const hemi = new THREE.HemisphereLight(opts.sky ?? 0x2a2e38, opts.ground ?? 0x1a120a, opts.hemi ?? 1.6);
+    const hemi = new THREE.HemisphereLight(opts.sky ?? 0x6a7488, opts.ground ?? 0x40301e, opts.hemi ?? 1.6);
     hemi.userData.globalLight = true;
     scene.add(hemi);
 
     // Dim, cold "moonlight" through smog for silhouettes and long soft shadows
-    const moon = new THREE.DirectionalLight(opts.moon ?? 0x5a6478, opts.moonIntensity ?? 1.1);
+    const moon = new THREE.DirectionalLight(opts.moon ?? 0x8a96b0, opts.moonIntensity ?? 1.4);
     moon.position.set(-30, 50, -20);
     moon.castShadow = true;
     moon.shadow.mapSize.set(2048, 2048);

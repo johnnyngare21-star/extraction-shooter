@@ -74,13 +74,13 @@ const T = {
   asphalt: () =>
     tex('asphalt', 256, (g, s) => {
       const rng = createRng(23);
-      g.fillStyle = '#2b2926';
+      g.fillStyle = '#45413b';
       g.fillRect(0, 0, s, s);
-      speckle(g, s, rng, 1600, ['#34312d', '#22201d', '#3b3732', '#1c1a18'], 0.5, 2.5, 0.7);
+      speckle(g, s, rng, 1600, ['#504b44', '#36322d', '#5a544c', '#2e2a26'], 0.5, 2.5, 0.7);
       speckle(g, s, rng, 30, ['#171513', '#3a2e22'], 10, 40, 0.25);
       // cracks
-      g.strokeStyle = 'rgba(12,10,8,0.8)';
-      for (let i = 0; i < 8; i++) {
+      g.strokeStyle = 'rgba(20,18,15,0.45)';
+      for (let i = 0; i < 3; i++) {
         g.lineWidth = rng.range(0.6, 1.6);
         g.beginPath();
         let x = rng.next() * s, y = rng.next() * s;
@@ -187,9 +187,9 @@ export function getMaterials() {
   };
   palette = {
     concrete: std({ map: T.concrete(), color: 0xb8ae9e, roughness: 0.95 }),
-    concreteDark: std({ map: T.concrete(), color: 0x7a7266, roughness: 0.95 }),
-    asphalt: std({ map: rep(T.asphalt(), 18), color: 0x9a948a, roughness: 1 }),
-    pavement: std({ map: rep(T.concrete(), 10), color: 0x8a8274, roughness: 0.95 }),
+    concreteDark: std({ map: T.concrete(), color: 0x948c80, roughness: 0.95 }),
+    asphalt: std({ map: rep(T.asphalt(), 18), color: 0xffffff, roughness: 0.92 }),
+    pavement: std({ map: rep(T.concrete(), 10), color: 0xb8b0a2, roughness: 0.95 }),
     brick: std({ map: T.brick(), color: 0xb0a090, roughness: 0.95 }),
     rust: std({ map: T.rust(), roughness: 0.85, metalness: 0.35 }),
     metal: std({ map: T.metal(), roughness: 0.7, metalness: 0.55 }),
@@ -212,6 +212,9 @@ export function getMaterials() {
     sodiumOff: std({ color: 0x2a2418, emissive: 0x000000 }),
     beacon: std({ color: 0x3a2a10, emissive: 0xffb050, emissiveIntensity: 2.5, transparent: true, opacity: 0.85 }),
     fire: std({ color: 0x3a1a06, emissive: 0xff8a2a, emissiveIntensity: 3 }),
+    windowLit: std({ color: 0x1a1208, emissive: 0xc07a30, emissiveIntensity: 0.9 }),
+    windowDark: std({ color: 0x0e0f10, roughness: 0.2, metalness: 0.5 }),
+    corrugated: std({ map: T.metal(), color: 0x9a8a78, roughness: 0.75, metalness: 0.45 }),
     lootGlow: std({ color: 0x3a2a10, emissive: 0xd89a3a, emissiveIntensity: 1.6 }),
   };
   return palette;

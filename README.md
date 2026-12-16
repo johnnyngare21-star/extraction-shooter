@@ -2,7 +2,7 @@
 
 A top-down 3D extraction shooter set in a dark, post-apocalyptic sci-fi city. Drop in, loot gutted buildings, fight maintenance robots that never stopped patrolling, and reach the exfil flare before the grid seals.
 
-![A firefight beside the Signal Bridge exfil point in the Outskirts: the scavenger fires a rail carbine across a sodium-lit rail yard while a Sentinel and a tracked Warden close in](docs/screenshot.jpg)
+![A firefight beside the Signal Bridge exfil point in the Outskirts: the scavenger's rail carbine tracer strikes a Sentinel across a sodium-lit rail yard, while a Scuttler skitters in and a tracked Warden rolls up behind a wreck](docs/screenshot.jpg)
 
 Built with **three.js**, **Rapier** (WASM physics) and **Vite**. Everything is generated in code: every model, texture, map and sound. There are no external assets.
 

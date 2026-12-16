@@ -89,6 +89,7 @@ export function createPlayer(ctx, x, z) {
     }
     player.hp -= dmg;
     player.hurtFlash = Math.min(1, player.hurtFlash + 0.35 + amount / 60);
+    ctx.events.emit('playerHurt', dmg);
     ctx.stage.addShake(Math.min(0.5, amount / 50));
     if (player.hp <= 0) {
       player.hp = 0;

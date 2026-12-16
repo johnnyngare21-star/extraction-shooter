@@ -18,7 +18,7 @@ import { createExtraction } from './extraction.js';
 const MEDKIT_TIME = 1.4;
 const MEDKIT_HEAL = 55;
 
-export function createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd }) {
+export function createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd, audio }) {
   const physics = createPhysics();
   const events = createEvents();
   stage.setAtmosphere(mapDef.atmosphere);
@@ -59,6 +59,7 @@ export function createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd }) {
 
   const extraction = createExtraction(ctx, spawn);
   ctx.extraction = extraction;
+  const unbindAudio = audio ? audio.bindRaid(events, ctx) : () => {};
 
   let medkitT = 0;
   let showInventory = false;
@@ -162,6 +163,10 @@ export function createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd }) {
       stage.follow(p, player.alive ? input.aim : null, dt);
       lights.update(p.x, p.z, dt);
       fx.update(dt);
+      if (audio) {
+        audio.setListener(p.x, p.z);
+        audio.update(dt, player);
+      }
       hud.update(
         { player, arsenal, backpack: ctx.backpack, loot, extraction: ctx.extraction, raidTime: raid.raidTime, medkitT, showInventory },
         dt,
@@ -169,6 +174,7 @@ export function createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd }) {
       );
     },
     dispose() {
+      unbindAudio();
       events.clear();
       hud.destroy();
       extraction.dispose();

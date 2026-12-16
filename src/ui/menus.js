@@ -20,7 +20,7 @@ const KEYS = `
   <div class="keys">
     <b>W A S D</b> move &nbsp; <b>Shift</b> sprint &nbsp; <b>Mouse</b> aim &nbsp; <b>Left click</b> fire<br>
     <b>R</b> reload &nbsp; <b>1 2 3</b> / <b>wheel</b> switch weapon &nbsp; <b>E</b> search / pick up (hold for containers)<br>
-    <b>Q</b> use medkit &nbsp; <b>Tab</b> backpack &nbsp; <b>Esc</b> pause &nbsp; <b>F3</b> frame counter
+    <b>Q</b> use medkit &nbsp; <b>Tab</b> backpack &nbsp; <b>Esc</b> pause &nbsp; <b>M</b> mute &nbsp; <b>F3</b> frame counter
   </div>`;
 
 export function showTitle({ onPlay, onReset }) {

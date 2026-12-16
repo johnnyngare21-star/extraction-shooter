@@ -9,6 +9,7 @@ import { createLightPool } from './render/lights.js';
 import { updateCutaway } from './world/buildings.js';
 import { loadSave, resetSave, stash } from './game/stash.js';
 import { showTitle, showHideout, showPause, showResult, showLoading, clearMenus } from './ui/menus.js';
+import { createAudio } from './audio/audio.js';
 import outskirts from './world/maps/outskirts.js';
 import downtown from './world/maps/downtown.js';
 
@@ -26,6 +27,19 @@ async function boot() {
   const input = createInput(canvas);
   window.__renderer = renderer; // debug handle
   const scaler = createResolutionScaler(renderer);
+
+  // Browsers only allow audio after a user gesture
+  const audio = createAudio();
+  window.__audio = audio; // debug handle
+  const unlockAudio = () => audio.unlock();
+  window.addEventListener('pointerdown', unlockAudio);
+  window.addEventListener('keydown', unlockAudio);
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'KeyM') audio.toggleMute();
+  });
+  document.getElementById('ui').addEventListener('click', (e) => {
+    if (e.target.closest('button')) audio.play('click');
+  });
 
   let save = loadSave();
   let selectedMap = MAPS[0].id;
@@ -81,6 +95,7 @@ async function boot() {
 
   function toHideout() {
     state = 'hideout';
+    audio.setAmbience(0.35);
     startBackdrop();
     const refresh = () =>
       showHideout({
@@ -108,7 +123,8 @@ async function boot() {
       stopBackdrop();
       const mapDef = MAPS.find((m) => m.id === selectedMap);
       const loadout = stash.loadout(save);
-      raid = createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd: endRaid });
+      raid = createRaid({ stage, input, mapDef, loadout, hudRoot, onEnd: endRaid, audio });
+      audio.setAmbience(0.6);
       window.__raid = raid;
       state = 'raid';
       clearMenus();
@@ -164,7 +180,10 @@ async function boot() {
     render(alpha, dt) {
       if (raid && (state === 'raid' || state === 'paused' || state === 'result')) {
         raid.render(state === 'raid' ? alpha : 1, state === 'raid' ? dt : 0);
-      } else if (backdrop) backdrop.update(dt);
+      } else if (backdrop) {
+        backdrop.update(dt);
+        audio.update(dt, null);
+      }
       renderer.render(stage.scene, stage.camera);
       scaler.sample(dt);
     },
@@ -177,7 +196,7 @@ async function boot() {
   if (dev !== null) {
     const mapDef = MAPS.find((m) => m.id === dev) ?? MAPS[0];
     raid = createRaid({
-      stage, input, mapDef, hudRoot,
+      stage, input, mapDef, hudRoot, audio,
       loadout: { weapons: ['pistol', 'shotgun', 'carbine'], ammo: { shells: 48, cells: 180 }, items: ['medkit', 'medkit'], armour: 50 },
       onEnd: (result) => {
         state = 'result';

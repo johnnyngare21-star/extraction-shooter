@@ -22,6 +22,8 @@ npm run preview
 
 ## How to play
 
+![The controls in action: moving with W A S D, sprinting with Shift, aiming and firing at a Sentinel, switching weapons with 1 2 3, reloading with R, holding E to search a crate and pressing Q to use a medkit](docs/controls.gif)
+
 | Key | Action |
 |---|---|
 | W A S D | Move |

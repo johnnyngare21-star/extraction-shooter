@@ -142,6 +142,15 @@ html, body {
   h1 { font-size: 34px; letter-spacing: 6px; }
 }
 
+@media (max-height: 640px) {
+  .hud-bl .label { display: none; }
+  .hud-bl .bar { margin: 3px 0; height: 6px; }
+  .hud-bl, .hud-br, .hud-tl, .hud-tc { padding: 6px 9px; }
+  .big { font-size: 18px; }
+  .weapon-name { font-size: 11px; }
+  .prompt { bottom: 18%; }
+}
+
 .fps { position: absolute; right: 18px; top: 90px; font-size: 11px; color: var(--muted); }
 
 /* ---------- Menus ---------- */

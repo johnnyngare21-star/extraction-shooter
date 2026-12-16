@@ -42,6 +42,8 @@ npm run preview
 
 **The loop:** from the title screen, enter the hideout. There, sell salvage, buy weapons and supplies, then deploy. Each raid has one active exfil point, marked on screen. Stand in the zone for 8 seconds to extract; the flare draws nearby robots. If you extract, everything you carried goes into your stash. If you die, abandon the raid or run out of time, you lose your carried kit. Progress is saved in the browser's localStorage.
 
+![The hideout: a stash of salvage with sell buttons, the armoury offering the Rail Carbine for 900 credits, the trader's ammunition and supplies, the raid record, and map selection with the Deploy button](docs/hideout.jpg)
+
 ### Weapons
 - **Scrap Pistol**: semi-automatic, never runs out of ammo. Starter weapon.
 - **Breacher Shotgun**: eight-pellet spread, devastating up close. Uses shells.

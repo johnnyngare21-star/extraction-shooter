@@ -50,6 +50,8 @@ npm run preview
 
 ![The results screen when the raid clock runs out: MISSING IN ACTION in red after the full 15 minutes, and the same 640 credits of carried kit lost](docs/mia.jpg)
 
+![The pause menu over a dimmed raid: PAUSED, with Resume and Abandon raid buttons and a legend of the controls](docs/pause.jpg)
+
 ![The results screen after abandoning a raid from the pause menu: ABANDONED in red at 4:12, and 640 credits of carried kit lost](docs/abandoned.jpg)
 
 ### Weapons

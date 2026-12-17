@@ -59,7 +59,8 @@ html, body {
 .bar.ar > i { background: linear-gradient(90deg, #4f5a5e, #8b989c); }
 .bar.st > i { background: linear-gradient(90deg, #6b5a2a, #b0954a); }
 .label { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
-.big { font-size: 30px; color: var(--amber); }
+/* Fixed line height: the ammo line drops to a smaller font for RELOADING and must not shrink the panel */
+.big { font-size: 30px; line-height: 36px; color: var(--amber); }
 .small { font-size: 12px; color: var(--muted); }
 .weapon-name { font-size: 14px; letter-spacing: 2px; color: var(--text); text-transform: uppercase; }
 .slots span { display: inline-block; margin-left: 6px; padding: 2px 6px; border: 1px solid #3a3027; color: var(--muted); font-size: 11px; }
@@ -136,7 +137,7 @@ html, body {
   .hud-br { min-width: 150px; right: 10px; bottom: 10px; }
   .hud-tl { left: 10px; top: 10px; font-size: 12px; }
   .hud-tc { min-width: 120px; top: 10px; left: auto; right: 10px; transform: none; text-align: right; }
-  .big { font-size: 22px; }
+  .big { font-size: 22px; line-height: 27px; }
   .toast-wrap { top: 70px; left: 10px; }
   .panel { min-width: 0; padding: 18px 20px; }
   h1 { font-size: 34px; letter-spacing: 6px; }
@@ -146,7 +147,7 @@ html, body {
   .hud-bl .label { display: none; }
   .hud-bl .bar { margin: 3px 0; height: 6px; }
   .hud-bl, .hud-br, .hud-tl, .hud-tc { padding: 6px 9px; }
-  .big { font-size: 18px; }
+  .big { font-size: 18px; line-height: 22px; }
   .weapon-name { font-size: 11px; }
   .prompt { bottom: 18%; }
 }

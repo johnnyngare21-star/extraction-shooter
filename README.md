@@ -48,6 +48,8 @@ npm run preview
 
 ![The backpack, held open with Tab mid-raid: 16 of 20 kg carried, a rare Data Core highlighted among the salvage, and the spare shotgun shells and power cells](docs/backpack.jpg)
 
+![Searching a container: the scavenger crouched over a crate inside a gutted building, holding E, with the Search crate bar most of the way full](docs/search.jpg)
+
 ![Using a medkit with Q: Patching up… with its progress bar nearly full, the condition bar down to about a third, and one medkit left](docs/medkit.jpg)
 
 ![The results screen after a successful extraction: EXTRACTED, the raid's time, robots scrapped and containers searched, and 1120 credits of secured loot including a Data Core](docs/results.jpg)

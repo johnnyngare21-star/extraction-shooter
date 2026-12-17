@@ -52,6 +52,8 @@ npm run preview
 
 ![Picking up loose salvage: the scavenger beside a rusted wreck on a sodium-lit street, the [E] Pick up Copper Wiring prompt showing for the small glowing bundle at their feet, and a Sentinel close by](docs/pickup.jpg)
 
+![Robot salvage: the wreck of a scrapped Warden, slumped beside a rusted car with its eye gone dark, its salvage scattered glowing on the street, and the [E] Pick up Sensor Optics prompt](docs/salvage.jpg)
+
 ![Using a medkit with Q: Patching up… with its progress bar nearly full, the condition bar down to about a third, and one medkit left](docs/medkit.jpg)
 
 ![The results screen after a successful extraction: EXTRACTED, the raid's time, robots scrapped and containers searched, and 1120 credits of secured loot including a Data Core](docs/results.jpg)

@@ -50,6 +50,8 @@ npm run preview
 
 ![The results screen when the raid clock runs out: MISSING IN ACTION in red after the full 15 minutes, and the same 640 credits of carried kit lost](docs/mia.jpg)
 
+![The results screen after abandoning a raid from the pause menu: ABANDONED in red at 4:12, and 640 credits of carried kit lost](docs/abandoned.jpg)
+
 ### Weapons
 - **Scrap Pistol**: semi-automatic, never runs out of ammo. Starter weapon.
 - **Breacher Shotgun**: eight-pellet spread, devastating up close. Uses shells.

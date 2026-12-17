@@ -16,6 +16,11 @@ desktop.ini
 *.log
 *.tmp
 
+# Video and voiceover output (large, regenerated rather than versioned)
+/shorts/
+/voiceover/
+/voiceover.mp3
+
 # wrangler files
 .wrangler
 .dev.vars*

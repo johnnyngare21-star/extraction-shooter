@@ -40,6 +40,8 @@ npm run preview
 
 ![Switching weapons with 1, 2 and 3: the scavenger holding the Scrap Pistol (12 / ∞), the Breacher Shotgun (6 / 48) and the Rail Carbine (30 / 180), each above its weapon panel with that slot lit](docs/weapons.jpg)
 
+![Reloading with R: the Breacher Shotgun down to 2 / 48 after four shots, RELOADING while the shells go in, then a full 6 / 44](docs/reload.jpg)
+
 ![The title screen: DEAD GRID in amber over a dim, sodium-lit street, with Enter the hideout and Wipe progress buttons and a legend of the controls](docs/title.jpg)
 
 **The loop:** from the title screen, enter the hideout. There, sell salvage, buy weapons and supplies, then deploy. Each raid has one active exfil point, marked on screen. Stand in the zone for 8 seconds to extract; the flare draws nearby robots. If you extract, everything you carried goes into your stash. If you die, abandon the raid or run out of time, you lose your carried kit. Progress is saved in the browser's localStorage.

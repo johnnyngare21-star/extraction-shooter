@@ -109,7 +109,7 @@ export function showPause({ onResume, onAbandon }) {
       <h2>PAUSED</h2>
       <button class="primary" data-a="resume">Resume</button>
       <button data-a="abandon">Abandon raid</button>
-      <div class="small" style="margin-top:10px">Abandoning counts as missing in action: you lose what you carried.</div>
+      <div class="small" style="margin-top:10px">Abandoning ends the raid: you lose what you carried.</div>
       ${KEYS}
     </div>`, true);
   s.querySelector('[data-a=resume]').onclick = onResume;

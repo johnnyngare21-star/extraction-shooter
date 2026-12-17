@@ -2,6 +2,8 @@
 
 A top-down 3D extraction shooter set in a dark, post-apocalyptic sci-fi city. Drop in, loot gutted buildings, fight maintenance robots that never stopped patrolling, and reach the exfil flare before the grid seals.
 
+**Play it in your browser: https://dead-grid.extraction-shooter.workers.dev**
+
 ![A firefight beside the Signal Bridge exfil point in the Outskirts: the scavenger's rail carbine tracer strikes a Sentinel across a sodium-lit rail yard, while a Scuttler skitters in and a tracked Warden rolls up behind a wreck](docs/screenshot.jpg)
 
 Built with **three.js**, **Rapier** (WASM physics) and **Vite**. Everything is generated in code: every model, texture, map and sound. There are no external assets.
@@ -18,6 +20,15 @@ Open http://localhost:5173. For a production build:
 ```powershell
 npm run build
 npm run preview
+```
+
+### Deploying
+
+The live site is a Cloudflare Worker named `dead-grid` that serves the production build as static files (see `wrangler.jsonc`). Sign in to Cloudflare once, then build and deploy in one step:
+
+```powershell
+npx wrangler login
+npm run deploy
 ```
 
 ## How to play

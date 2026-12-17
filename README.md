@@ -48,6 +48,8 @@ npm run preview
 
 ![The results screen after dying: KILLED IN ACTION in red, the raid's stats, and 640 credits of carried kit lost, including medkits, Sensor Optics and a Fusion Cell](docs/death.jpg)
 
+![The results screen when the raid clock runs out: MISSING IN ACTION in red after the full 15 minutes, and the same 640 credits of carried kit lost](docs/mia.jpg)
+
 ### Weapons
 - **Scrap Pistol**: semi-automatic, never runs out of ammo. Starter weapon.
 - **Breacher Shotgun**: eight-pellet spread, devastating up close. Uses shells.

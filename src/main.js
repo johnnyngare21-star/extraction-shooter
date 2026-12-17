@@ -20,7 +20,7 @@ const canvas = document.getElementById('game');
 const hudRoot = document.getElementById('hud');
 
 async function boot() {
-  showLoading('Powering upâ€¦');
+  showLoading('Powering up…');
   await RAPIER.init();
   const renderer = createRenderer(canvas);
   const stage = createStage(renderer);
@@ -117,7 +117,7 @@ async function boot() {
   }
 
   function deploy() {
-    showLoading('Dropping inâ€¦');
+    showLoading('Dropping in…');
     // Let the loading text paint before the heavy map build
     setTimeout(() => {
       stopBackdrop();

@@ -234,7 +234,10 @@ export function generateMap(def, physics, scene) {
     const d = edge + rng.range(8, 26);
     const x = side === 0 ? p : side === 1 ? p : side === 2 ? -d : d;
     const z = side === 0 ? -d : side === 1 ? d : p;
-    P.skylineBlock(w, x, z, rng.range(6, 14), rng.range(6, 14), rng.range(8, def.skylineHeight));
+    // The camera hangs 22 m up and 13 m south of the player, so near the south edge it sits
+    // over this row: keep those blocks low (top storey included) so it never ends up inside one.
+    const maxH = side === 1 ? 11 : def.skylineHeight;
+    P.skylineBlock(w, x, z, rng.range(6, 14), rng.range(6, 14), rng.range(8, maxH));
   }
 
   batch.build(root);

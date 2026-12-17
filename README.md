@@ -50,6 +50,8 @@ npm run preview
 
 ![Searching a container: the scavenger crouched over a crate inside a gutted building, holding E, with the Search crate bar most of the way full](docs/search.jpg)
 
+![Fitting an armour plate: a crate in a rail-yard shed has just been searched, the Armour plate fitted toast shows top left, and the armour bar is back above half](docs/armour.jpg)
+
 ![Picking up loose salvage: the scavenger beside a rusted wreck on a sodium-lit street, the [E] Pick up Copper Wiring prompt showing for the small glowing bundle at their feet, and a Sentinel close by](docs/pickup.jpg)
 
 ![Robot salvage: the wreck of a scrapped Warden, slumped beside a rusted car with its eye gone dark, its salvage scattered glowing on the street, and the [E] Pick up Sensor Optics prompt](docs/salvage.jpg)

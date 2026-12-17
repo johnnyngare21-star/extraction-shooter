@@ -124,7 +124,9 @@ export function showResult({ result, onContinue }) {
     ? 'You made it out. Everything you carried is in your stash.'
     : result.reason === 'time'
       ? 'The grid sealed before you reached the flare. Your kit is gone.'
-      : 'The robots will strip what you carried. Your kit is gone.';
+      : result.reason === 'abandon'
+        ? 'You walked away from the raid. Everything you carried stays in the city.'
+        : 'The robots will strip what you carried. Your kit is gone.';
   const counts = {};
   for (const id of result.items) counts[id] = (counts[id] ?? 0) + 1;
   const ids = Object.keys(counts);

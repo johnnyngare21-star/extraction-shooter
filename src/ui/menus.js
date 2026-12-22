@@ -23,6 +23,15 @@ const KEYS = `
     <b>Q</b> use medkit &nbsp; <b>Tab</b> backpack &nbsp; <b>Esc</b> pause &nbsp; <b>M</b> mute &nbsp; <b>F3</b> frame counter
   </div>`;
 
+// Opens in a new tab so the game stays where it is.
+const KOFI = `
+  <a class="kofi" href="https://ko-fi.com/johnny48641" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M2 5h9v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zM11 6h1.5a1.75 1.75 0 0 1 0 3.5H11M5 1v2M8 1v2"/>
+    </svg>
+    Support on Ko-fi
+  </a>`;
+
 export function showTitle({ onPlay, onReset }) {
   const s = screen(`
     <div class="panel" style="text-align:center">
@@ -140,7 +149,9 @@ export function showResult({ result, onContinue }) {
       ${ids.length ? `<div class="items" style="justify-content:center">${ids.map((id) => `<div class="item ${ITEMS[id].rare ? 'rare' : ''}">${ITEMS[id].name} ×${counts[id]}<span class="v">${ITEMS[id].value * counts[id]}</span></div>`).join('')}</div>` : '<div class="empty">Empty-handed.</div>'}
       ${result.charity ? '<div class="small" style="margin-top:12px">A fellow scavenger slipped you 60 cr to get back on your feet.</div>' : ''}
       <div style="margin-top:20px"><button class="primary" data-a="go">Return to the hideout</button></div>
-    </div>`, true);
+    </div>
+    ${KOFI}`, true);
+  s.classList.add('result');
   s.querySelector('[data-a=go]').onclick = onContinue;
 }
 

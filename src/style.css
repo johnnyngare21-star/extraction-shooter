@@ -203,6 +203,27 @@ button.primary { border-color: var(--amber-dim); color: var(--amber); }
 button:disabled { opacity: 0.35; cursor: not-allowed; }
 button.sel { border-color: var(--amber); background: rgba(90, 55, 20, 0.6); color: var(--amber); }
 
+/* Results screen: the panel stays inside the padding, so it can never meet the Ko-fi link in the corner */
+.screen.result { padding: 56px 0; }
+.screen.result .panel { max-height: 100%; overflow: auto; }
+body:has(.screen.result) .hud-br { visibility: hidden; } /* it would show through behind the link */
+.kofi {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  background: #14100d;
+  border: 1px solid #4a3a2a;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+.kofi:hover, .kofi:focus-visible { border-color: var(--amber); color: var(--amber); }
+
 .row { display: flex; gap: 18px; flex-wrap: wrap; }
 .col { flex: 1; min-width: 260px; }
 
